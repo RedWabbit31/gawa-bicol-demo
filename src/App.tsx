@@ -1,38 +1,46 @@
 import { Routes, Route, Link } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useAuth } from './lib/auth-context'
 import { supabase } from './lib/supabase'
+import Login from './pages/Login'
+import Workers from './pages/Workers'
+import WorkerProfile from './pages/WorkerProfile'
 
 function Home() {
-  useEffect(() => {
-    supabase.auth.getSession().then(({ error }) => {
-      console.log(error ? 'Supabase error: ' + error.message : 'Supabase connected')
-    })
-  }, [])
-
+  const { user, loading } = useAuth()
   return (
-    <div className="min-h-screen bg-emerald-50 flex flex-col items-center justify-center gap-4">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-emerald-50 p-6">
       <h1 className="text-3xl font-bold text-emerald-700">Gawa Bicol</h1>
       <Link to="/workers" className="rounded-lg bg-emerald-600 px-4 py-2 text-white">
         Kailangan ko ng tao
       </Link>
+      {!loading &&
+        (user ? (
+          <div className="flex flex-col items-center gap-2">
+            <p className="text-sm text-emerald-800">Naka-log in: {user.email}</p>
+            <button
+              onClick={() => supabase.auth.signOut()}
+              className="text-emerald-700 underline"
+            >
+              Log out
+            </button>
+          </div>
+        ) : (
+          <Link to="/login" className="text-emerald-700 underline">
+            Mag-log in o mag-sign up
+          </Link>
+        ))}
     </div>
   )
 }
 
-function Workers() {
-  return (
-    <div className="min-h-screen bg-emerald-50 p-6">
-      <Link to="/" className="text-emerald-700 underline">Back</Link>
-      <h2 className="mt-4 text-2xl font-bold text-emerald-700">Workers</h2>
-    </div>
-  )
-}
 
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/workers" element={<Workers />} />
+      <Route path="/workers/:id" element={<WorkerProfile />} />
+      <Route path="/login" element={<Login />} />
     </Routes>
   )
 }
