@@ -6,6 +6,7 @@ import Workers from './pages/Workers'
 import WorkerProfile from './pages/WorkerProfile'
 import RequestForm from './pages/RequestForm'
 import MyRequests from './pages/MyRequests'
+import RequestDetail from './pages/RequestDetail'
 
 function Home() {
   const { user, loading } = useAuth()
@@ -47,6 +48,7 @@ export default function App() {
       <Route path="/workers/:id" element={<WorkerProfile />} />
       <Route path="/workers/:id/request" element={<RequestForm />} />
       <Route path="/requests" element={<MyRequests />} />
+      <Route path="/requests/:id" element={<RequestDetail />} />
       <Route path="/login" element={<Login />} />
     </Routes>
   )

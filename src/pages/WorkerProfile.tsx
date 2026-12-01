@@ -3,10 +3,36 @@ import { Link, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import type { Worker } from '../types'
 
+type ReviewRow = {
+  id: number
+  rating: number
+  comment: string | null
+  created_at: string
+  reviewer: { full_name: string }
+}
+
 export default function WorkerProfile() {
   const { id } = useParams()
   const [result, setResult] = useState<{ id: string; worker: Worker | null; error: string } | null>(null)
   const loading = result?.id !== id
+  const [reviews, setReviews] = useState<ReviewRow[]>([])
+
+  useEffect(() => {
+    if (!id) return
+    let cancelled = false
+    ;(async () => {
+      const { data } = await supabase
+        .from('reviews')
+        .select('id, rating, comment, created_at, reviewer:profiles!reviews_reviewer_id_fkey(full_name)')
+        .eq('worker_id', id)
+        .order('created_at', { ascending: false })
+        .limit(10)
+      if (!cancelled) setReviews((data ?? []) as unknown as ReviewRow[])
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [id])
 
   useEffect(() => {
     if (!id) return
@@ -67,7 +93,23 @@ export default function WorkerProfile() {
               </li>
             ))}
           </ul>
-
+          {reviews.length > 0 && (
+            <>
+              <h3 className="mt-6 font-semibold text-emerald-900">Mga review</h3>
+              <ul className="mt-2 flex flex-col gap-3">
+                {reviews.map((r) => (
+                  <li key={r.id} className="rounded-lg bg-emerald-50 p-3">
+                    <p className="text-sm text-emerald-900">
+                      <span className="text-amber-500">{'★'.repeat(r.rating)}</span>
+                      <span className="text-emerald-300">{'★'.repeat(5 - r.rating)}</span>
+                      <span className="ml-2 text-emerald-800">{r.reviewer.full_name}</span>
+                    </p>
+                    {r.comment && <p className="mt-1 text-emerald-900">{r.comment}</p>}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <Link
             to={`/workers/${w.id}/request`}
             className="mt-6 block w-full rounded-lg bg-emerald-600 px-4 py-2 text-center text-white"

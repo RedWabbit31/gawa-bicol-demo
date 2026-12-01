@@ -55,6 +55,9 @@ function RequestCard({
       </p>
 
       <div className="mt-3 flex flex-wrap gap-2">
+         <Link to={`/requests/${req.id}`} className={`${btn} bg-emerald-800`}>
+          Buksan
+        </Link>
         {role === 'worker' && req.status === 'new' && (
           <>
             <button className={`${btn} bg-emerald-600`} onClick={() => onAction(req.id, 'accepted')}>
