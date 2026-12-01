@@ -68,12 +68,12 @@ export default function WorkerProfile() {
             ))}
           </ul>
 
-          <button
-            disabled
-            className="mt-6 w-full rounded-lg bg-emerald-600 px-4 py-2 text-white opacity-50"
+          <Link
+            to={`/workers/${w.id}/request`}
+            className="mt-6 block w-full rounded-lg bg-emerald-600 px-4 py-2 text-center text-white"
           >
-            Mag-request (susunod na step)
-          </button>
+            Mag-request
+          </Link>
         </div>
       )}
     </div>

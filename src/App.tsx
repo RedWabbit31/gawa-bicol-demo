@@ -4,6 +4,8 @@ import { supabase } from './lib/supabase'
 import Login from './pages/Login'
 import Workers from './pages/Workers'
 import WorkerProfile from './pages/WorkerProfile'
+import RequestForm from './pages/RequestForm'
+import MyRequests from './pages/MyRequests'
 
 function Home() {
   const { user, loading } = useAuth()
@@ -17,6 +19,9 @@ function Home() {
         (user ? (
           <div className="flex flex-col items-center gap-2">
             <p className="text-sm text-emerald-800">Naka-log in: {user.email}</p>
+            <Link to="/requests" className="text-emerald-700 underline">
+              Mga request
+            </Link>
             <button
               onClick={() => supabase.auth.signOut()}
               className="text-emerald-700 underline"
@@ -40,6 +45,8 @@ export default function App() {
       <Route path="/" element={<Home />} />
       <Route path="/workers" element={<Workers />} />
       <Route path="/workers/:id" element={<WorkerProfile />} />
+      <Route path="/workers/:id/request" element={<RequestForm />} />
+      <Route path="/requests" element={<MyRequests />} />
       <Route path="/login" element={<Login />} />
     </Routes>
   )
