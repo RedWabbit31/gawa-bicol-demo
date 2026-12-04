@@ -7,6 +7,8 @@ import WorkerProfile from './pages/WorkerProfile'
 import RequestForm from './pages/RequestForm'
 import MyRequests from './pages/MyRequests'
 import RequestDetail from './pages/RequestDetail'
+import WorkerSetup from './pages/WorkerSetup'
+
 
 function Home() {
   const { user, loading } = useAuth()
@@ -20,6 +22,9 @@ function Home() {
         (user ? (
           <div className="flex flex-col items-center gap-2">
             <p className="text-sm text-emerald-800">Naka-log in: {user.email}</p>
+            <Link to="/worker-setup" className="text-emerald-700 underline">
+              Worker profile ko
+            </Link>
             <Link to="/requests" className="text-emerald-700 underline">
               Mga request
             </Link>
@@ -49,6 +54,7 @@ export default function App() {
       <Route path="/workers/:id/request" element={<RequestForm />} />
       <Route path="/requests" element={<MyRequests />} />
       <Route path="/requests/:id" element={<RequestDetail />} />
+      <Route path="/worker-setup" element={<WorkerSetup />} />
       <Route path="/login" element={<Login />} />
     </Routes>
   )
